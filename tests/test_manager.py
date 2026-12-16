@@ -11,19 +11,19 @@ def manager(tmp_path):
 
 
 def test_add_user(manager):
-    user = manager.add_user("Alex")
-    assert user.name == "Alex"
+    user = manager.add_user("Thuku")
+    assert user.name == "Thuku"
 
 
 def test_duplicate_user(manager):
-    manager.add_user("Alex")
+    manager.add_user("Thuku")
 
     with pytest.raises(ValueError):
-        manager.add_user("Alex")
+        manager.add_user("Thuku")
 
 
 def test_add_project(manager):
-    user = manager.add_user("Alex")
+    user = manager.add_user("Thuku")
     project = manager.add_project(user.id, "CLI Tool")
 
     assert project.title == "CLI Tool"
@@ -31,7 +31,7 @@ def test_add_project(manager):
 
 
 def test_add_task(manager):
-    user = manager.add_user("Alex")
+    user = manager.add_user("Thuku")
     project = manager.add_project(user.id, "CLI Tool")
     task = manager.add_task(project.id, "Build CLI")
 
@@ -39,7 +39,7 @@ def test_add_task(manager):
 
 
 def test_complete_task(manager):
-    user = manager.add_user("Alex")
+    user = manager.add_user("Thuku")
     project = manager.add_project(user.id, "CLI Tool")
     task = manager.add_task(project.id, "Build CLI")
 
